@@ -1,17 +1,17 @@
-Библиотека **EasyCL** состоит из пространства имен *ecl*, которое содержит 9 классов. Самый главный класс `System` содержит информацию обо всех платформах и является сингельтоном. Он оборачивает вектор указателей на обьекты класса `Platform`, который будет рассмотрен далее.
+The **EasyCL** library consists of the *ecl* namespace, which contains 9 classes. The most important class `System` contains information about all platforms and is singelton. It wraps the vector of pointers to the objects of the `Platform` class, which will be discussed later.
 
-В первую очередь, этот класс должен быть проинициализирован:
+First of all, this class must be initialized:
 ```c++
 ecl::System::init();
 ```
-Необязательно делать это явно. Он автоматически проинициализируется при первой попытке к нему обратится. Например, можно получить ссылку на первую доступную платформу:
+It is not necessary to do this explicitly. It is automatically initialized at the first attempt to access it. For example, you can get a link to the first available platform:
 ```c++
 // ecl::System::init(); 
 ecl::System::getPlatform(0); // automaticaly init and get ref to first platform
 ```
-После завершения работы с библиотекой требуется явно релизнуть ресурсы данного класса:
+After completing work with the library, it is required to explicitly release the resources of this class:
 ```c++
 ecl::System::release();
 ``` 
 
-*Note*: После данного действия переиспользовать библиотеку можно только после переинициализации (явно или неявно) класса `System`
+*Note*: After this action, the library can be reused only after reinitialization (explicitly or implicitly) of the `System` class.
