@@ -49,10 +49,19 @@ void grab(const std::vector<Buffer*>& args);
 ```
 *Note*: it's just receives data from device and release it. 
 
+Compute Frame Struct:
+```c++
+struct ecl::Frame{
+    ecl::Program& prog;
+    ecl::Kernel& kern;
+    const std::vector<const Buffer*>& args;
+};
+```
+
 5. Execute program on Device (SIMD):
 ```c++
-void compute(ecl::Program& prog, ecl::Kernel& kern, const std::vector<const Buffer*>& args, const std::vector<size_t>& global_work_size);
-void compute(ecl::Program& prog, ecl::Kernel& kern, const std::vector<const Buffer*>& args, const std::vector<size_t>& global_work_size, const std::vector<size_t>& local_work_size);
+void compute(const ecl::Frame& frame, const std::vector<size_t>& global_work_size);
+void compute(const ecl::Frame& frame, const std::vector<size_t>& global_work_size, const std::vector<size_t>& local_work_size);
 ```
 
 6. Get device name:
