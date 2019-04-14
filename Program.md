@@ -1,4 +1,3 @@
-### Programs
 This is an abstraction of the program from the devices of the final execution. Once created, the program can be used on various devices.
 ```c++
 ecl::Program(const char* src);
