@@ -1,0 +1,76 @@
+### Computers
+This is an abstraction of the execution device, which is a logical execution device. One physical execution device may have several computers.
+```c++
+ecl::Computer video(size_t device_index, const ecl::Platform* platform, ecl::DEVICE);
+```
+
+*Note*:
+```c++
+ecl::DEVICE::CPU; // CPU
+ecl::DEVICE::GPU; // GPU
+ecl::DEVICE::ACCEL; // Accelerator
+```
+
+Example:
+```c++
+auto plat = ecl::System::getPlatform(0); // first platform
+ecl::Computer video(0, plat, ecl::DEVICE::GPU); // first GPU on this platform
+```
+
+Methods:
+1. Sending data to Device:
+```c++
+void send(Buffer& arg);
+void send(const std::vector<Buffer*>& args);
+```
+Also you can use overloaded operator:
+```c++
+video << Buffer&;
+```
+
+2. Receiving data from Device:
+```c++
+void receive(Buffer& arg);
+void receive(const std::vector<Buffer*>& args);
+```
+```c++
+video >> Buffer&;
+```
+
+3. Releasing data in Device:
+```c++
+void release(Buffer& arg);
+void release(const std::vector<Buffer*>& args);
+```
+
+4. Grabbing data from Device:
+```c++
+void grab(Buffer& arg);
+void grab(const std::vector<Buffer*>& args);
+```
+*Note*: it's just receives data from device and release it. 
+
+5. Execute program on Device (SIMD):
+```c++
+void compute(ecl::Program& prog, ecl::Kernel& kern, const std::vector<const Buffer*>& args, const std::vector<size_t>& global_work_size);
+void compute(ecl::Program& prog, ecl::Kernel& kern, const std::vector<const Buffer*>& args, const std::vector<size_t>& global_work_size, const std::vector<size_t>& local_work_size);
+```
+
+6. Get device name:
+```c++
+const std::string& getName() const;
+```
+
+
+Also you can get device name with ostreams:
+```c++
+ecl::ostream& << const ecl::Computer&;
+```
+
+Example:
+```c++
+auto plat = ecl::System::getPlatform(0);
+ecl::Computer video(0, p, ecl::DEVICE::GPU);
+
+std::cout << video;
+```
