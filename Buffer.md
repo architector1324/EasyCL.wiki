@@ -1,4 +1,3 @@
-## Buffer
 ```c++
 ecl::Buffer(void* data_ptr, std::size_t data_size, ecl::ACCESS access); 
 ```
