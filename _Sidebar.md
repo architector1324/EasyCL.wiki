@@ -6,6 +6,8 @@
 
 **API**
 - [How does it works?](https://github.com/architector1324/EasyCL/wiki/How-does-it-works%3F)
+- [System](https://github.com/architector1324/EasyCL/wiki/System)
+- [Platform](https://github.com/architector1324/EasyCL/wiki/Platform)
 - [Buffer](https://github.com/architector1324/EasyCL/wiki/Buffer)
   - [Variable](https://github.com/architector1324/EasyCL/wiki/Variable)
   - [Array](https://github.com/architector1324/EasyCL/wiki/Array)
