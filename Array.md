@@ -2,8 +2,8 @@
 ecl::Array<T>();
 ecl::Array<T>(size_t array_size);
 ecl::Array<T>(size_t array_size, ecl::ACCESS);
-ecl::Array<T>(const T* array, size_t array_size, ecl::CONTROL);
-ecl::Array<T>(T* array, size_t array_size, ecl::ACCESS, ecl::CONTROL);
+ecl::Array<T>(const T* array, size_t array_size, ecl::FREE);
+ecl::Array<T>(T* array, size_t array_size, ecl::ACCESS, ecl::FREE);
 ```
 
 Example:
@@ -14,7 +14,7 @@ ecl::Array<int> a; // not-initialized
 ecl::Array<int> b(5);
 
 int C[4] = {1, 2, 3, 4};
-ecl::Array<int> c(C, 4, ecl::CONTROL::FREE);
+ecl::Array<int> c(C, 4, ecl::FREE::MANUALLY);
 /*
 you have to clear 'C' manually
 in this case, it's on stack
@@ -22,11 +22,11 @@ so, no problems
 */
 
 // read-only array, it will automatically free
-ecl::Array<int> d(new int[6], 6, ecl::ACCESS::READ, ecl::CONTROL::BIND);
+ecl::Array<int> d(new int[6], 6, ecl::ACCESS::READ, ecl::FREE::AUTO);
 
 // another example
 int* E = new int[3];
-ecl::Array<int> e(E, 3, ecl::CONTROL::FREE); // you have to clear 'E' manually
+ecl::Array<int> e(E, 3, ecl::FREE::MANUALLY); // you have to clear 'E' manually
 
 delete[] E;
 ```
@@ -39,8 +39,8 @@ ecl::ACCESS::READ_WRITE; // default
 ```
 
 ```c++
-ecl::CONTROL::BIND; // after deleting an object, it frees memory from array pointer
-ecl::CONTROL::FREE; // doesn't free array, you have to free it manually
+ecl::FREE::AUTO; // after deleting an object, it frees memory from array pointer
+ecl::FREE::MANUALLY; // doesn't free array, you have to free it manually
 ```
 
 To get pointer to array:
