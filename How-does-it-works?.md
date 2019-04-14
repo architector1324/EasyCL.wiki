@@ -37,3 +37,15 @@ ecl::DEVICE::CPU; // cpu
 ecl::DEVICE::GPU; // gpu
 ecl::DEVICE::ACCEL; // accelerator
 ```
+
+Также вы можете получить имя платформы или вывести его в поток:
+```c++
+const std::string& getName() const;
+std::ostream& << const ecl::Platform&;
+```
+
+Последнее что вы можете сделать с данным классом, это получить необходимую информацию о платформе или устройстве:
+```c++
+std::string getPlatformInfo(cl_platform_info) const;
+std::string getDeviceInfo(std::size_t device_id, ecl::DEVICE device_type, cl_device_info info) const;
+```
