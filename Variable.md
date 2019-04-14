@@ -1,4 +1,4 @@
-This buffer abstraction represents a regular variable or class object:
+This buffer abstraction represents a regular variable or class object.
 ```c++
 ecl::Variable<T>();
 ecl::Variable<T>(const& T value);
