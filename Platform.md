@@ -24,7 +24,7 @@ const std::string& getName() const;
 std::ostream& << const ecl::Platform&;
 ```
 
-Last thing you can do with this class is to get the necessary information about the platform or device.:
+Last thing you can do with this class is to get the necessary information about the platform or device:
 ```c++
 std::string getPlatformInfo(cl_platform_info) const;
 std::string getDeviceInfo(std::size_t device_id, ecl::DEVICE device_type, cl_device_info info) const;
