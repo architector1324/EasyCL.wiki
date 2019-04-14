@@ -1,3 +1,4 @@
+The buffer is an abstraction that allows you to manage data between the host and the device.
 ```c++
 ecl::Buffer(void* data_ptr, std::size_t data_size, ecl::ACCESS access); 
 ```
@@ -62,5 +63,5 @@ void releaseBuffer(cl_context context); // clear buffer for current context
 ```
 
 Totally, `ecl::Buffer` is still a low-level abstraction in *EasyCL API*. There are another two different high-level types of arguments that are inherited from `Buffer`:
-- `ecl::Variable<T>`
-- `ecl::Array<T>`
+- [Variable](https://github.com/architector1324/EasyCL/wiki/Variable)
+- [Array](https://github.com/architector1324/EasyCL/wiki/Array)
