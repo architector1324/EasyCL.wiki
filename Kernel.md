@@ -1,0 +1,59 @@
+### Kernels
+This is an abstraction of kernels in the OpenCL program. Once created, the kernel can be used in various programs.
+```c++
+Kernel(const char* name);
+Kernel(const std::string& name);
+```
+
+Example:
+```c++
+ecl::Kernel myKern = "name_of_my_kernel";
+```
+
+To get / set kernel name:
+```c++
+const std::string& getName() const;
+void setName(const std::string& name);
+```
+
+You can use overloaded operators:
+```c++
+myKern = const char*;
+myKern = const std::string&;
+
+myKern += const char*;
+myKern += const std::string&;
+myKern += const std::Kernel&;
+
+Kernel kern = myKern + const char*;
+Kernel kern = myKern + const std::string&;
+Kernel kern = myKern + const std::Kernel&;
+```
+
+Example:
+```c++
+ecl::Kernel kern = "name";
+ecl::Kernel temp = "_of_my_";
+
+kern += temp + "kernel"; // name_of_my_kernel
+```
+
+Also you can use (copy / move) (constructors / operator=):
+```c++
+// copy
+Kernel(const Kernel&);
+kern = const Kernel&;
+
+// move
+Kernel(Kernel&&);
+kern = std::move(Kernel&&);
+```
+
+Example:
+```c++
+ecl::Kernel kern = "test";
+ecl::Kernel kern2 = kern; // copy Kernel from kern
+ecl::Kernel temp = "";
+
+temp = std::move(kern); // now kern is clear, temp grab Kernel
+```
