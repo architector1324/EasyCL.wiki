@@ -1,12 +1,12 @@
-Класс `Platform` является обреткой над хендлером `cl_platform_id`. Он состоит из данного хендлера, строки, содержащую имя платформы, а также из 3х векторов `cl_device_id`. Каждый вектор содержит в себе хендлеры устройств одного типа (cpu, gpu или accelerator).
-Чтобы создать обьект данного класса, следует передать хендлер `cl_platform_id` в конструктор:
+The `Platform` class is a wrapper over the` cl_platform_id` handler. It consists of the given handler, a string containing the name of the platform, and also of 3 vectors `cl_device_id`. Each vector contains handlers of devices of the same type (cpu, gpu or accelerator).
+To create an object of this class, pass the `cl_platform_id` handler to the constructor:
 ```c++
 ecl::Platform(cl_platform_id platform_id);
 ```
 
-*Note*: Пользователю делать этого не требуется, так как класс `System` делает это автоматически при инициализации!
+*Note*: The user does not need to do this, since the `System` class does this automatically during initialization!
 
-Далее вы можете получить любой хендлер устройства `cl_device_id` требуемого типа:
+Next you can get any device handler `cl_device_id` of the required type:
 ```c++
 cl_device_id getDevice(std::size_t device_id, ecl::DEVICE device_type) const;
 ```
@@ -18,16 +18,16 @@ ecl::DEVICE::GPU; // gpu
 ecl::DEVICE::ACCEL; // accelerator
 ```
 
-Также вы можете получить имя платформы или вывести его в поток:
+You can also get the name of the platform and put it on stream:
 ```c++
 const std::string& getName() const;
 std::ostream& << const ecl::Platform&;
 ```
 
-Последнее что вы можете сделать с данным классом, это получить необходимую информацию о платформе или устройстве:
+Last thing you can do with this class is to get the necessary information about the platform or device.:
 ```c++
 std::string getPlatformInfo(cl_platform_info) const;
 std::string getDeviceInfo(std::size_t device_id, ecl::DEVICE device_type, cl_device_info info) const;
 ```
 
-*Note*: Освобождать ресурсы платформы в ручную не требуется, так-как они автоматически освобождаются при вызове деструктора обьекта платформы!
+*Note*: It is not required to release the resources of the platform manually, since they are automatically released when the platform object destructor is called!
