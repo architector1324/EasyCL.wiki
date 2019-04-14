@@ -1,6 +1,6 @@
 This is an abstraction of the execution device, which is a logical execution device. One physical execution device may have several computers.
 ```c++
-ecl::Computer video(size_t device_index, const ecl::Platform* platform, ecl::DEVICE);
+ecl::Computer video(size_t device_index, const ecl::Platform& platform, ecl::DEVICE);
 ```
 
 *Note*:
@@ -60,8 +60,8 @@ struct ecl::Frame{
 
 5. Execute program on Device (SIMD):
 ```c++
-void compute(const ecl::Frame& frame, const std::vector<size_t>& global_work_size);
-void compute(const ecl::Frame& frame, const std::vector<size_t>& global_work_size, const std::vector<size_t>& local_work_size);
+void grid(const ecl::Frame& frame, const std::vector<size_t>& global_work_size);
+void grid(const ecl::Frame& frame, const std::vector<size_t>& global_work_size, const std::vector<size_t>& local_work_size);
 ```
 
 6. Get device name:
