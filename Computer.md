@@ -64,7 +64,14 @@ void grid(const ecl::Frame& frame, const std::vector<size_t>& global_work_size);
 void grid(const ecl::Frame& frame, const std::vector<size_t>& global_work_size, const std::vector<size_t>& local_work_size);
 ```
 
-6. Get device name:
+6. Execute program on Device (Task):
+```c++
+void task(const ecl::Frame& frame);
+```
+
+*Note*: All computations are synchronized with host!
+
+7. Get device name:
 ```c++
 const std::string& getName() const;
 ```
