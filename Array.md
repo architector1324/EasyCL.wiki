@@ -51,11 +51,7 @@ std::size_t getSize() const;
 T* getArray();
 ```
 
-To change pointer to array:
-```c++
-void setArray(const T* array, size_t array_size);
-void setArray(T* array, size_t array_size, ecl::ACCESS);
-```
+*Note*: You can reallocate the array or change it's size!
 
 Also you can use overloaded access operator:
 ```c++
