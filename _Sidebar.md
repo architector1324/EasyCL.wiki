@@ -1,5 +1,5 @@
 **Wiki**
-- [Home](https://github.com/architector1324/EasyCL/wiki)
+- [Home](https://github.com/architector1324/EasyCL/wiki/EasyCL_Wiki)
 
 **API**
 - [Buffer](https://github.com/architector1324/EasyCL/wiki/Buffer)
