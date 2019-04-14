@@ -1,3 +1,4 @@
+This buffer abstraction represents an array of variables or class objects.
 ```c++
 ecl::Array<T>();
 ecl::Array<T>(size_t array_size);
@@ -46,6 +47,7 @@ ecl::FREE::MANUALLY; // doesn't free array, you have to free it manually
 To get pointer to array:
 ```c++
 const T* getConstArray() const;
+std::size_t getSize() const;
 T* getArray();
 ```
 
