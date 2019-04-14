@@ -2,7 +2,7 @@
 - [Home](https://github.com/architector1324/EasyCL/wiki)
 
 **Getting started**
-- [Babie steps](https://github.com/architector1324/EasyCL/wiki/Babie-Steps)
+- [Babie Steps](https://github.com/architector1324/EasyCL/wiki/Babie-Steps)
 
 **API**
 - [Buffer](https://github.com/architector1324/EasyCL/wiki/Buffer)
