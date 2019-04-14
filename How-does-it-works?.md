@@ -1,11 +1,11 @@
-В библиотеке `EasyCL` все абстракции сделаны таким образом, чтобы быть максимально независимыми друг от друга. Достигается это за счет использования контейнера `std::map`
+In the library `EasyCL` all abstractions are made in such a way as to be as independent from each other. This is achieved by using the container `std :: map`.
 
-Как это работает? Представим, что есть какой-то ресурс A, который зависит от ресурса B. Тогда, чтобы сделать независимую абстракцию, достаточно составить карту, в которой будет приведено соответствие состояния (или ресурсов) данного обьекта от всех встречающихся обьектов B:
+How it works? Imagine that there is some resource A, which depends on resource B. Then, in order to make an independent abstraction, it is enough to make a map in which the state (or resources) of a given object will correspond to all the objects B:
 ```c++
 auto abstract_A_from_B = std::map<A, B>();
 ``` 
 
-По такому принципу построены следующие классы библиотеки:
-- Program. Независимость программы от контекста устройства std::map<cl_context, cl_program>
-- Kernel. Независимость ядра от программы std::map<cl_program, cl_kernel>
-- Buffer. Независимость буфера от контекста устройства std::map<cl_context, cl_mem>
+According to this principle, the following library classes are built:
+- Program. Program independence from device context `std::map<cl_context, cl_program>`
+- Kernel. Kernel independence from the program `std::map<cl_program, cl_kernel>`
+- Buffer. Buffer independence of device context `std::map<cl_context, cl_mem>`
