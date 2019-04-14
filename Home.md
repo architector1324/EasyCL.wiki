@@ -21,7 +21,7 @@ void createBuffer(cl_context context); // create buffer for current context (if 
 void releaseBuffer(cl_context context); // clear buffer for current context
 ```
 
-*Note*: Buffer is wrapping `std::map<cl_context, cl_mem>` that allows you to use only one buffer for different `cl_context`. It's a low-level feature, so you don't need to create context manually (see `Computer` chapter)
+*Note*: Buffer is wrapping `std::map<cl_context, cl_mem>` that allows you to use only one buffer for different `cl_context`. It's a low-level feature, so you don't need to create context manually (see `Computers` chapter)
 
 Getters / setters:
 ```c++
