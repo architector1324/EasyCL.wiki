@@ -75,7 +75,12 @@ ecl::EXEC::SYNC; // execute and wait on host
 ecl::EXEC::ASYNC; // execute async
 ```
 
-7. Get device name:
+7. Wait on host:
+```c++
+void await();
+```
+
+8. Get device name:
 ```c++
 const std::string& getName() const;
 ```
