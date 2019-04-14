@@ -1,4 +1,3 @@
-#### Arrays
 ```c++
 ecl::Array<T>();
 ecl::Array<T>(size_t array_size);
