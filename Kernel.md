@@ -1,4 +1,3 @@
-### Kernels
 This is an abstraction of kernels in the OpenCL program. Once created, the kernel can be used in various programs.
 ```c++
 Kernel(const char* name);
