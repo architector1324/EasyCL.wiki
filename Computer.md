@@ -60,16 +60,20 @@ struct ecl::Frame{
 
 5. Execute program on Device (SIMD):
 ```c++
-void grid(const ecl::Frame& frame, const std::vector<size_t>& global_work_size);
-void grid(const ecl::Frame& frame, const std::vector<size_t>& global_work_size, const std::vector<size_t>& local_work_size);
+void grid(const ecl::Frame& frame, const std::vector<size_t>& global_work_size, ecl::EXEC sync = SYNC);
+void grid(const ecl::Frame& frame, const std::vector<size_t>& global_work_size, const std::vector<size_t>& local_work_size, ecl::EXEC sync = SYNC);
 ```
 
 6. Execute program on Device (Task):
 ```c++
-void task(const ecl::Frame& frame);
+void task(const ecl::Frame& frame, ecl::EXEC sync = SYNC);
 ```
 
-*Note*: All computations are synchronized with host!
+*Note*:
+```c++
+ecl::EXEC::SYNC; // execute and wait on host
+ecl::EXEC::ASYNC; // execute async
+```
 
 7. Get device name:
 ```c++
