@@ -1,4 +1,4 @@
-This buffer abstraction represents an array of variables or class objects.
+This buffer abstraction represents an static array of variables or class objects (you can reallocate the array or change it's size).
 ```c++
 ecl::Array<T>();
 ecl::Array<T>(size_t array_size);
@@ -50,8 +50,6 @@ const T* getConstArray() const;
 std::size_t getSize() const;
 T* getArray();
 ```
-
-*Note*: You can reallocate the array or change it's size!
 
 Also you can use overloaded access operator:
 ```c++
