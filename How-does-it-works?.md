@@ -49,3 +49,5 @@ std::ostream& << const ecl::Platform&;
 std::string getPlatformInfo(cl_platform_info) const;
 std::string getDeviceInfo(std::size_t device_id, ecl::DEVICE device_type, cl_device_info info) const;
 ```
+
+*Note*: Освобождать ресурсы платформы в ручную не требуется, так-как они автоматически освобождаются при вызове деструктора обьекта платформы!
