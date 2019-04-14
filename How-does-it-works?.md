@@ -23,3 +23,17 @@ ecl::System::release();
 ```c++
 ecl::Platform(cl_platform_id platform_id);
 ```
+
+*Note*: Пользователю делать этого не требуется, так как класс `System` делает это автоматически при инициализации!
+
+Далее вы можете получить любой хендлер устройства `cl_device_id` требуемого типа:
+```c++
+cl_device_id getDevice(std::size_t device_id, ecl::DEVICE device_type) const;
+```
+
+*Note*:
+```c++
+ecl::DEVICE::CPU; // cpu
+ecl::DEVICE::GPU; // gpu
+ecl::DEVICE::ACCEL; // accelerator
+```
