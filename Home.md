@@ -1,10 +1,76 @@
 # EasyCL Wiki
 
 ## API
-### Abstractions
-#### Arguments
-It is an abstraction of the arguments of the kernel of a program. Once created, the argument can be used in different kernels and in different OpenCL programs. There are two different types of arguments that are inherited from `Buffer`:
-##### Variables
+### Arguments
+Buffer is an abstraction over the kernel arguments. Once created, the buffer can be used in different kernels of OpenCL programs.
+#### Buffer
+```c++
+ecl::Buffer(void* data_ptr, std::size_t data_size, ecl::ACCESS access); 
+```
+
+Example:
+```c++
+int A[] = {1, 2, 3};
+auto buf = ecl::Buffer(A, 3 * sizeof(int), ecl::ACCESS::READ_WRITE);
+```
+
+Control the context:
+```c++
+bool checkBuffer(cl_context context) const; // check if buffer created for current context
+void createBuffer(cl_context context); // create buffer for current context (if not created yet)
+void releaseBuffer(cl_context context); // clear buffer for current context
+```
+
+*Note*: Buffer is wrapping `std::map<cl_context, cl_mem>` that allows you to use only one buffer for different `cl_context`. It's a low-level feature, so you don't need to create context manually (see `Computer` chapter)
+
+Getters / setters:
+```c++
+void* getDataPtr();
+std::size_t getDataSize() const;
+ACCESS getAccess() const;
+cl_mem getBuffer(cl_context context) const;
+
+void setDataPtr(void* data_ptr);
+void setDataSize(std::size_t data_size);
+void setAccess(ACCESS access);
+```
+
+Example:
+```c++
+int A[] = {1, 2, 3};
+int B[] = {4, 5, 6};
+auto buf = ecl::Buffer(A, 3 * sizeof(int), ecl::ACCESS::READ_WRITE);
+
+buf.setDataPtr(B);
+```
+
+Also you can use (copy / move) (constructors / operators=):
+```c++
+Buffer(const Buffer&);
+buffer = const Buffer&;
+
+Buffer(Buffer&&);
+buffer = std::move(Buffer&&);
+```
+
+Example:
+```c++
+int A[] = {1, 2, 3};
+auto buf = ecl::Buffer(A, 3 * sizeof(int), ecl::ACCESS::READ_WRITE);
+auto buf2 = buf; // not 'buf2' has it's own array
+
+buf2 = std::move(buf); // now 'buf' is clear, 'buf2' owns 'A'
+```
+
+*Note*:
+```c++
+ecl::ACCESS::READ; // read-only data
+ecl::ACCESS::WRITE; // write-only data
+ecl::ACCESS::READ_WRITE; // default
+```
+
+There are another two different types of arguments that are inherited from `Buffer`:
+#### Variables
 ```c++
 ecl::Variable<T>();
 ecl::Variable<T>(const& T value);
@@ -18,13 +84,6 @@ ecl::Variable<int> a; // not-initialized
 ecl::Variable<int> b = 5; // b = 5
 ecl::Variable<float> c(7.0f, ecl::ACCESS::READ); // c = 7.0f (read-only)
 ```
-*Note*:
-```c++
-ecl::ACCESS::READ; // read-only data
-ecl::ACCESS::WRITE; // write-only data
-ecl::ACCESS::READ_WRITE; // default
-```
-
 To get /set value:
 ```c++
 const T& getValue() const;
@@ -122,7 +181,7 @@ std::cout << a; // 6.0
 
 *Note*: All these operation done only on host. To know how to work with devices, look at `Computer` section.
 
-##### Arrays
+#### Arrays
 ```c++
 ecl::Array<T>();
 ecl::Array<T>(size_t array_size);
@@ -270,7 +329,7 @@ std::cout << a; // same address as 'A'
 *Note*: All these operation done only on host. To know how to work with devices, look at `Computer` section.
 
 
-#### Kernels
+### Kernels
 This is an abstraction of kernels in the OpenCL program. Once created, the kernel can be used in various programs.
 ```c++
 Kernel(const char* name);
@@ -330,7 +389,7 @@ ecl::Kernel temp = "";
 temp = std::move(kern); // now kern is clear, temp grab Kernel
 ```
 
-#### Programs
+### Programs
 This is an abstraction of the program from the devices of the final execution. Once created, the program can be used on various devices.
 ```c++
 ecl::Program(const char* src);
@@ -353,7 +412,7 @@ void setSource(const std::string& src);
 
 Operators, copy / move constructors, ostream interaction is the same as in `Kernel`
 
-#### Computers
+### Computers
 This is an abstraction of the execution device, which is a logical execution device. One physical execution device may have several computers.
 ```c++
 ecl::Computer video(size_t device_index, const ecl::Platform* platform, ecl::DEVICE);
