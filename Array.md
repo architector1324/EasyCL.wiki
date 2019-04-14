@@ -1,4 +1,4 @@
-This buffer abstraction represents an static array of variables or class objects (you can't change / reallocate  array pointer or change size of array).
+This buffer abstraction represents an array of variables or class objects.
 ```c++
 ecl::Array<T>();
 ecl::Array<T>(size_t array_size);
