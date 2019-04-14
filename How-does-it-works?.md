@@ -62,16 +62,6 @@ std::string getDeviceInfo(std::size_t device_id, ecl::DEVICE device_type, cl_dev
 
 *Note*: Освобождать ресурсы платформы в ручную не требуется, так-как они автоматически освобождаются при вызове деструктора обьекта платформы!
 
-**PROGRAM**
-```c++
-#include "EasyCL.hpp"
-
-int main(){
-    auto plat = ecl::System::getPlatform(0);
-    return 0;
-}
-```
-
 ## How abstractions work?
 В библиотеке `EasyCL` все абстракции сделаны таким образом, чтобы быть максимально независимыми друг от друга. Достигается это за счет использования контейнера `std::map`
 
@@ -84,41 +74,3 @@ auto abstract_A_from_B = std::map<A, B>();
 - Program. Независимость программы от контекста устройства std::map<cl_context, cl_program>
 - Kernel. Независимость ядра от программы std::map<cl_program, cl_kernel>
 - Buffer. Независимость буфера от контекста устройства std::map<cl_context, cl_mem>
-
-## What next?
-### Computer
-Окей, я проинициализировал платформы, получил указатель на нужную мне платформу, что дальше?
-Дальше вам нужно создать так называемый вычислитель - обьект класса `Computer`. Это абстракция над физическим устройством, по своей сути являющиеся логическим устройством.
-```c++
-ecl::Computer(std::size_t device_id, const Platform& platform, ecl::DEVICE device_type);
-```
-
-```c++
-#include "EasyCL.hpp"
-
-int main(){
-    auto plat = ecl::System::getPlatform(0);
-    auto gpu = ecl::Computer(0, plat, ecl::DEVICE::GPU);
-    return 0;
-}
-```
-
-### Buffer
-Дальше вам нужно создать буффер, который позволит управлять данным на хосте и устройстве:
-```c++
-#include "EasyCL.hpp"
-
-int main(){
-    auto plat = ecl::System::getPlatform(0);
-    auto gpu = ecl::Computer(0, plat, ecl::DEVICE::GPU);
-
-    int A[] = {1, 2, 3};
-    auto a = ecl::Buffer(A, 3 * sizeof(int), ecl::ACCESS::READ_WRITE);
-
-    return 0;
-}
-```
-
-*Note*: В библиотеке класс `Buffer` является низкоуровневой абстракцией, потому не очень удобна в использовании. От нее унаследованы два более удобных класса, которые детально рассмотрены в API.
-
-### Program
