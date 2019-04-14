@@ -4,7 +4,7 @@ First of all, this class must be initialized:
 ```c++
 ecl::System::init();
 ```
-It is not necessary to do this explicitly. It is automatically initialized at the first attempt to access it. For example, you can get a link to the first available platform:
+It is not necessary to do this explicitly. It is automatically initialized at the first attempt to access it. For example, you can get a reference to the first available platform:
 ```c++
 // ecl::System::init(); 
 ecl::System::getPlatform(0); // automaticaly init and get ref to first platform
