@@ -1,4 +1,3 @@
-## Variable
 ```c++
 ecl::Variable<T>();
 ecl::Variable<T>(const& T value);
