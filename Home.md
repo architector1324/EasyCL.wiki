@@ -57,7 +57,7 @@ Example:
 ```c++
 int A[] = {1, 2, 3};
 auto buf = ecl::Buffer(A, 3 * sizeof(int), ecl::ACCESS::READ_WRITE);
-auto buf2 = buf; // not 'buf2' has it's own array
+auto buf2 = buf; // now 'buf2' has it's own array
 
 buf2 = std::move(buf); // now 'buf' is clear, 'buf2' owns 'A'
 ```
