@@ -19,8 +19,8 @@ ecl::Computer video(0, plat, ecl::DEVICE::GPU); // first GPU on this platform
 Methods:
 1. Sending data to Device:
 ```c++
-void send(Buffer& arg);
-void send(const std::vector<Buffer*>& args);
+void send(Buffer& arg, ecl::EXEC sync = SYNC);
+void send(const std::vector<Buffer*>& args, ecl::EXEC sync = SYNC);
 ```
 Also you can use overloaded operator:
 ```c++
@@ -29,8 +29,8 @@ video << Buffer&;
 
 2. Receiving data from Device:
 ```c++
-void receive(Buffer& arg);
-void receive(const std::vector<Buffer*>& args);
+void receive(Buffer& arg, ecl::EXEC sync = SYNC);
+void receive(const std::vector<Buffer*>& args, ecl::EXEC sync = SYNC);
 ```
 ```c++
 video >> Buffer&;
@@ -38,14 +38,14 @@ video >> Buffer&;
 
 3. Releasing data in Device:
 ```c++
-void release(Buffer& arg);
-void release(const std::vector<Buffer*>& args);
+void release(Buffer& arg, ecl::EXEC sync = SYNC);
+void release(const std::vector<Buffer*>& args, ecl::EXEC sync = SYNC);
 ```
 
 4. Grabbing data from Device:
 ```c++
-void grab(Buffer& arg);
-void grab(const std::vector<Buffer*>& args);
+void grab(Buffer& arg, ecl::EXEC sync = SYNC);
+void grab(const std::vector<Buffer*>& args, ecl::EXEC sync = SYNC);
 ```
 *Note*: it's just receives data from device and release it. 
 
