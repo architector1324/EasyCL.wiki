@@ -22,6 +22,13 @@ Methods:
 void send(Buffer& arg, ecl::EXEC sync = SYNC);
 void send(const std::vector<Buffer*>& args, ecl::EXEC sync = SYNC);
 ```
+
+*Note*:
+```c++
+ecl::EXEC::SYNC; // execute and wait on host
+ecl::EXEC::ASYNC; // execute async
+```
+
 Also you can use overloaded operator:
 ```c++
 video << Buffer&;
@@ -67,12 +74,6 @@ void grid(const ecl::Frame& frame, const std::vector<size_t>& global_work_size, 
 6. Execute program on Device (Task):
 ```c++
 void task(const ecl::Frame& frame, ecl::EXEC sync = SYNC);
-```
-
-*Note*:
-```c++
-ecl::EXEC::SYNC; // execute and wait on host
-ecl::EXEC::ASYNC; // execute async
 ```
 
 7. Wait on host:
