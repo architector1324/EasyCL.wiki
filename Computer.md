@@ -61,7 +61,7 @@ Compute Frame Struct:
 struct ecl::Frame{
     ecl::Program& prog;
     ecl::Kernel& kern;
-    const std::vector<const Buffer*>& args;
+    const std::vector<const Buffer*> args;
 };
 ```
 
