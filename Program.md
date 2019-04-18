@@ -1,4 +1,6 @@
 This is an abstraction of the program from the devices of the final execution. Once created, the program can be used on various devices.
+
+### Constructors
 ```c++
 ecl::Program(const char* src);
 ecl::Program(const std::string& src);
@@ -8,15 +10,21 @@ ecl::Program(const std::string& src);
 ```c++
 ecl::Program myProg = "__kernel void name_of_my_kernel(){...}";
 ```
+
+### Static
 Also you can load source program from file:
 ```c++
 static std::string load(const std::string& filename);
 ```
+
+### Getters / setters
 To get / set source:
 ```c++
 const std::string& getSource() const;
 void setSource(const std::string& src);
 ```
+
+### Operators
 You can use overloaded operators:
 ```c++
 myProg = const char*;
@@ -39,6 +47,7 @@ ecl::Program temp = "_best_";
 prog += temp + "program"; // my_best_program
 ```
 
+### Copy / move
 Also you can use (copy / move) (constructors / operator=):
 ```c++
 // copy
