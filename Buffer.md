@@ -65,6 +65,7 @@ Buffer(Buffer&&);
 buffer = std::move(Buffer&&);
 ```
 
+**Example**:
 ```c++
 int A[] = {1, 2, 3};
 auto buf = ecl::Buffer(A, 3 * sizeof(int), ecl::ACCESS::READ_WRITE);
