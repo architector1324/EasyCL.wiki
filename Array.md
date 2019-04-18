@@ -153,11 +153,11 @@ arr = std::move(array<T>&&);
 int A[] = {1, 2, 3};
 ecl::array<int> a(A, 3);
 
-// now 'a' is empty, 'b' grabs a pointer to 'A'
+// now 'a' is empty, 'b' grabs hole data
 ecl::array<int> b = std::move(a);
 
 ecl::array<int> c(4);
-c = std::move(b); // now 'b' is empty, 'c' grabs a pointer to 'A'
+c = std::move(b); // now 'b' is empty, 'c' grabs hole data
 ```
 
 3. View:
