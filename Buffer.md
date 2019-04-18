@@ -78,6 +78,6 @@ void createBuffer(cl_context context); // create buffer for current context (if 
 void releaseBuffer(cl_context context); // clear buffer for current context
 ```
 
-Totally, `ecl::Buffer` is still a low-level abstraction in *EasyCL API*. There are another two different high-level types of arguments that are inherited from `Buffer`:
+Totally, `ecl::Buffer` is still a low-level abstraction in *EasyCL API*. There are two different high-level containers that are inherited from `Buffer`:
 - [Variable](https://github.com/architector1324/EasyCL/wiki/Variable)
 - [Array](https://github.com/architector1324/EasyCL/wiki/Array)
