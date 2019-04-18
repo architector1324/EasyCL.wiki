@@ -19,7 +19,8 @@ void setName(const std::string& name);
 ```
 
 ### Operators
-You can use overloaded operators:
+You can use overloaded operators!
+1. Equality:
 ```c++
 myKern = const char*;
 myKern = const std::string&;
@@ -27,7 +28,10 @@ myKern = const std::string&;
 myKern += const char*;
 myKern += const std::string&;
 myKern += const std::Kernel&;
+```
 
+2. Friend:
+```c++
 Kernel kern = myKern + const char*;
 Kernel kern = myKern + const std::string&;
 Kernel kern = myKern + const std::Kernel&;
@@ -40,7 +44,6 @@ ecl::Kernel temp = "_of_my_";
 
 kern += temp + "kernel"; // name_of_my_kernel
 ```
-
 
 ### Copy / move
 Also you can use (copy / move) (constructors / operator=):
