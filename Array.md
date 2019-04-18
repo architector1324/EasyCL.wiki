@@ -160,4 +160,9 @@ ecl::array<int> c(4);
 c = std::move(b); // now 'b' is empty, 'c' grabs a pointer to 'A'
 ```
 
+3. View:
+```c++
+void view(ecl::array<T>&);
+```
+
 *Note*: All these operation done only on host. To know how to work with devices, look at `Computer` section.
