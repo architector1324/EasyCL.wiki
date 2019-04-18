@@ -126,15 +126,10 @@ var = std::move(var<T>&&);
 **Example**:
 ```c++
 ecl::var<int> a = 2;
-ecl::var<int> b = std::move(a);
-// now 'a' is empty, 'b' grabs all data
-ecl::var<int> c = 4;
+ecl::var<int> b = std::move(a); // now 'a' is empty, 'b' grabs all data
 
-c = std::move(b);
-/*
-now 'b' is empty
-'c' erase itself data and grabs it from 'b'
-*/
+ecl::var<int> c = 4;
+c = std::move(b); // now 'b' is empty, 'c' grabs all data
 ```
 
 *Note*: All these operation done only on host. To know how to work with devices, look at `Computer` section.
