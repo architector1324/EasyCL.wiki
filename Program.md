@@ -17,6 +17,16 @@ Also you can load source program from file:
 static std::string load(const std::string& filename);
 ```
 
+**Example**:
+```c++
+auto prog = ecl::Program::load("program.cl");
+```
+
+`program.cl`
+```c
+void __kernel name_of_my_kernel(){ }
+```
+
 ### Getters / setters
 To get / set source:
 ```c++
