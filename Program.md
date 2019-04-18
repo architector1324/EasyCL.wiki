@@ -4,7 +4,7 @@ ecl::Program(const char* src);
 ecl::Program(const std::string& src);
 ```
 
-Example:
+**Example**:
 ```c++
 ecl::Program myProg = "__kernel void name_of_my_kernel(){...}";
 ```
@@ -31,7 +31,7 @@ Program prog = myProg + const std::string&;
 Program prog = myProg + const std::Program&;
 ```
 
-Example:
+**Example**:
 ```c++
 ecl::Program prog = "my";
 ecl::Program temp = "_best_";
@@ -50,7 +50,7 @@ Program(Program&&);
 prog = std::move(Program&&);
 ```
 
-Example:
+**Example**:
 ```c++
 ecl::Program prog = "test";
 ecl::Program prog2 = prog; // copy Program from prog
