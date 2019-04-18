@@ -84,5 +84,5 @@ prog = std::move(Program&&);
 **Example**:
 ```c++
 ecl::Program prog = "test";
-ecl::Program prog2 = std::move(prog); // move Program from prog
+ecl::Program prog2 = std::move(prog); // now prog is clear, prog2 grab Program
 ```
