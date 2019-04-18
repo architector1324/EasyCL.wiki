@@ -53,8 +53,8 @@ ecl::array<T>(T* array, size_t array_size, ecl::ACCESS, ecl::FREE manage = MANUA
 ```c++
 // read-only array, it will automatically free
 ecl::array<int> d(new int[6], 6, ecl::ACCESS::READ, ecl::FREE::AUTO);
-
-// another **Example**
+```
+```c++
 int* E = new int[3];
 ecl::array<int> e(E, 3, ecl::FREE::MANUALLY); // you have to clear 'E' manually
 
