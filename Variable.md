@@ -8,7 +8,7 @@ ecl::var<T>(ecl::ACCESS);
 ecl::var<T>(const T& value, ecl::ACCESS);
 ```
 
-Example:
+**Example**:
 ```c++
 ecl::var<int> a; // not-initialized
 ecl::var<int> b = 5; // b = 5
@@ -31,7 +31,7 @@ var++;
 var--;
 ```
 
-Example:
+**Example**:
 ```c++
 ecl::var<int> a = 3;
 a++; // 4
@@ -47,7 +47,7 @@ var *= const T&;
 var /= const T&;
 ```
 
-Example:
+**Example**:
 ```c++
 ecl::var<int> a = 3;
 ecl::var<int> b = 5;
@@ -65,7 +65,7 @@ var<T>& = var - const T&;
 var<T>& = var * const T&;
 var<T>& = var / const T&;
 ```
-Example:
+**Example**:
 ```c++
 ecl::var<int> a = 3;
 ecl::var<int> b = 5;
@@ -79,7 +79,7 @@ operator T&();
 ```
 *Note*: So, if any function takes a reference or const reference, or value of `T` you may pass `var<T>` instead!
 
-Example:
+**Example**:
 ```c++
 void foo(int a){
     std::cout << a << std::endl; // 5
@@ -94,7 +94,7 @@ foo(a);
 ostream& << const var<T>&;
 ```
 
-Example:
+**Example**:
 ```c++
 ecl::var<double> a = 6.0;
 std::cout << a; // 6.0
@@ -108,7 +108,7 @@ var<T>(const var<T>&);
 var = const var<T>&;
 ```
 
-Example:
+**Example**:
 ```c++
 ecl::var<int> a;
 ecl::var<int> b = 5;
@@ -123,7 +123,7 @@ var<T>(var<T>&&);
 var = std::move(var<T>&&);
 ```
 
-Example:
+**Example**:
 ```c++
 ecl::var<int> a = 2;
 ecl::var<int> b = std::move(a);
