@@ -10,7 +10,7 @@ ecl::DEVICE::GPU; // GPU
 ecl::DEVICE::ACCEL; // Accelerator
 ```
 
-Example:
+**Example**:
 ```c++
 auto plat = ecl::System::getPlatform(0); // first platform
 ecl::Computer video(0, plat, ecl::DEVICE::GPU); // first GPU on this platform
@@ -92,7 +92,7 @@ Also you can get device name with ostreams:
 ecl::ostream& << const ecl::Computer&;
 ```
 
-Example:
+**Example**:
 ```c++
 auto plat = ecl::System::getPlatform(0);
 ecl::Computer video(0, p, ecl::DEVICE::GPU);
