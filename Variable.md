@@ -1,16 +1,16 @@
-This buffer abstraction represents a regular variable or class object.
+This buffer abstraction represents a regular var or class object.
 ```c++
-ecl::Variable<T>();
-ecl::Variable<T>(const& T value);
-ecl::Variable<T>(ecl::ACCESS);
-ecl::Variable<T>(const T& value, ecl::ACCESS);
+ecl::var<T>();
+ecl::var<T>(const& T value);
+ecl::var<T>(ecl::ACCESS);
+ecl::var<T>(const T& value, ecl::ACCESS);
 ```
 
 Example:
 ```c++
-ecl::Variable<int> a; // not-initialized
-ecl::Variable<int> b = 5; // b = 5
-ecl::Variable<float> c(7.0f, ecl::ACCESS::READ); // c = 7.0f (read-only)
+ecl::var<int> a; // not-initialized
+ecl::var<int> b = 5; // b = 5
+ecl::var<float> c(7.0f, ecl::ACCESS::READ); // c = 7.0f (read-only)
 ```
 To get /set value:
 ```c++
@@ -28,18 +28,18 @@ var -= const T&;
 var *= const T&;
 var /= const T&;
 
-Variable<T>& = var + const T&;
-Variable<T>& = var - const T&;
-Variable<T>& = var * const T&;
-Variable<T>& = var / const T&;
+var<T>& = var + const T&;
+var<T>& = var - const T&;
+var<T>& = var * const T&;
+var<T>& = var / const T&;
 
 operator T&(); // casting-overload
 ```
 
 Example:
 ```c++
-ecl::Variable<int> a = 3;
-ecl::Variable<int> b = 5;
+ecl::var<int> a = 3;
+ecl::var<int> b = 5;
 
 a += 2; // a = 5
 a -= b; // a = 0
@@ -56,38 +56,38 @@ void foo(int a){
     std::cout << a << std::endl; // 5
 }
 
-ecl::Variable<int> a = 5;
+ecl::var<int> a = 5;
 foo(a);
 ```
 
-*Note*: So, if any function takes a reference or const reference, or value of `T` you may pass `Variable<T>` instead!
+*Note*: So, if any function takes a reference or const reference, or value of `T` you may pass `var<T>` instead!
 
 
 You can use (copy / move) (constructors / operator=):
 ```c++
 // copy
-Variable<T>(const Variable<T>&);
-var = const Variable<T>&;
+var<T>(const var<T>&);
+var = const var<T>&;
 
 // move
-Variable<T>(Variable<T>&&);
-var = std::move(Variable<T>&&);
+var<T>(var<T>&&);
+var = std::move(var<T>&&);
 ```
 
 Example:
 ```c++
-ecl::Variable<int> a;
-ecl::Variable<int> b = 5;
-ecl::Variable<int> c = b; // copy
+ecl::var<int> a;
+ecl::var<int> b = 5;
+ecl::var<int> c = b; // copy
 
 a = b; // copy
 ```
 
 ```c++
-ecl::Variable<int> a = 2;
-ecl::Variable<int> b = std::move(a);
+ecl::var<int> a = 2;
+ecl::var<int> b = std::move(a);
 // now 'a' is empty, 'b' grabs all data
-ecl::Variable<int> c = 4;
+ecl::var<int> c = 4;
 
 c = std::move(b);
 /*
@@ -96,14 +96,14 @@ now 'b' is empty
 */
 ```
 
-You can use variables with ostreams:
+You can use vars with ostreams:
 ```c++
-ostream& << const Variable<T>&;
+ostream& << const var<T>&;
 ```
 
 Example:
 ```c++
-ecl::Variable<double> a = 6.0;
+ecl::var<double> a = 6.0;
 std::cout << a; // 6.0
 ```
 
