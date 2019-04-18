@@ -1,4 +1,6 @@
 This is an abstraction of kernels in the OpenCL program. Once created, the kernel can be used in various programs.
+
+### Contructors
 ```c++
 Kernel(const char* name);
 Kernel(const std::string& name);
@@ -9,12 +11,14 @@ Kernel(const std::string& name);
 ecl::Kernel myKern = "name_of_my_kernel";
 ```
 
+### Getters / setters
 To get / set kernel name:
 ```c++
 const std::string& getName() const;
 void setName(const std::string& name);
 ```
 
+### Operators
 You can use overloaded operators:
 ```c++
 myKern = const char*;
@@ -37,6 +41,8 @@ ecl::Kernel temp = "_of_my_";
 kern += temp + "kernel"; // name_of_my_kernel
 ```
 
+
+### Copy / move
 Also you can use (copy / move) (constructors / operator=):
 ```c++
 // copy
