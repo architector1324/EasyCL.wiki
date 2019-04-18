@@ -1,6 +1,6 @@
 This is an abstraction of the execution device, which is a logical execution device. One physical execution device may have several computers.
 
-### Constructors
+### Constructor
 ```c++
 ecl::Computer video(size_t device_index, const ecl::Platform& platform, ecl::DEVICE);
 ```
