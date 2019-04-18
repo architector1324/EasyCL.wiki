@@ -5,7 +5,7 @@ The buffer is an abstraction that allows you to manage data between the host and
 ecl::Buffer(void* ptr, std::size_t size, ecl::ACCESS access); 
 ```
 
-*Note*: Creating new buffer means create some handler. Physical, memory will allocate on device when method `createBuffer` will be called!
+*Note*: Creating new buffer means create some abstract object. Physically, memory will allocate on device when method `createBuffer` will be called!
 
 Example:
 ```c++
