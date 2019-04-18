@@ -19,7 +19,7 @@ ecl::ACCESS::READ_WRITE; // default
 ```
 
 ### Getters / setters:
-1. Get / set pointer to data:
+1. Get / set pointer to host data:
 ```c++
 void* getPtr();
 void setPtr(void* data_ptr);
