@@ -137,7 +137,7 @@ ecl::array<int> a;
 int B[] = {1, 2, 3, 4, 5};
 ecl::array<int> b(B, 5);
 
-ecl::array<int> c = b; // copy hole B array
+ecl::array<int> c = b; // copy hole B array (create buffer and copy array on host)
 
 a = b; // copy hole B array
 ```
@@ -153,11 +153,11 @@ arr = std::move(array<T>&&);
 int A[] = {1, 2, 3};
 ecl::array<int> a(A, 3);
 
-// now 'a' is empty, 'b' grabs hole data
+// now 'a' is empty, 'b' grabs buffer and pointer 'A'
 ecl::array<int> b = std::move(a);
 
 ecl::array<int> c(4);
-c = std::move(b); // now 'b' is empty, 'c' grabs hole data
+c = std::move(b); // now 'b' is empty, 'c' grabs buffer and pointer 'A'
 ```
 
 3. View:
