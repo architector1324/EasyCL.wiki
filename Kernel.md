@@ -4,7 +4,7 @@ Kernel(const char* name);
 Kernel(const std::string& name);
 ```
 
-Example:
+**Example**:
 ```c++
 ecl::Kernel myKern = "name_of_my_kernel";
 ```
@@ -29,7 +29,7 @@ Kernel kern = myKern + const std::string&;
 Kernel kern = myKern + const std::Kernel&;
 ```
 
-Example:
+**Example**:
 ```c++
 ecl::Kernel kern = "name";
 ecl::Kernel temp = "_of_my_";
@@ -48,7 +48,7 @@ Kernel(Kernel&&);
 kern = std::move(Kernel&&);
 ```
 
-Example:
+**Example**:
 ```c++
 ecl::Kernel kern = "test";
 ecl::Kernel kern2 = kern; // copy Kernel from kern
