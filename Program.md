@@ -22,7 +22,7 @@ static std::string load(const std::string& filename);
 auto prog = ecl::Program::load("program.cl");
 ```
 
-`program.cl`
+`program.cl`:
 ```c
 void __kernel name_of_my_kernel(){ }
 ```
