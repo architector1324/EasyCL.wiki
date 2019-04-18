@@ -27,6 +27,12 @@ ecl::array<int> b(5);
 ecl::array<T>(const T* array, size_t array_size, ecl::FREE);
 ```
 
+*Note*:
+```c++
+ecl::FREE::AUTO; // after deleting an object, it frees memory from array pointer
+ecl::FREE::MANUALLY; // doesn't free array, you have to free it manually
+```
+
 **Example**:
 ```c++
 /*
@@ -36,12 +42,6 @@ so, no problems
 */
 int C[4] = {1, 2, 3, 4};
 ecl::array<int> c(C, 4, ecl::FREE::MANUALLY);
-```
-
-*Note*:
-```c++
-ecl::FREE::AUTO; // after deleting an object, it frees memory from array pointer
-ecl::FREE::MANUALLY; // doesn't free array, you have to free it manually
 ```
 
 4. Array from pointer:
