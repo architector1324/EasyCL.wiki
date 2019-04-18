@@ -18,7 +18,13 @@ auto plat = ecl::System::getPlatform(0); // first platform
 ecl::Computer video(0, plat, ecl::DEVICE::GPU); // first GPU on this platform
 ```
 
-### Methods
+### Getters
+Get device name:
+```c++
+const std::string& getName() const;
+```
+
+### Data control
 1. Sending data to Device:
 ```c++
 void send(Buffer& arg, ecl::EXEC sync = SYNC);
@@ -58,6 +64,7 @@ void grab(const std::vector<Buffer*>& args, ecl::EXEC sync = SYNC);
 ```
 *Note*: it's just receives data from device and release it. 
 
+### Execution
 Compute Frame Struct:
 ```c++
 struct ecl::Frame{
@@ -81,11 +88,6 @@ void task(const ecl::Frame& frame, ecl::EXEC sync = SYNC);
 7. Wait on host:
 ```c++
 void await();
-```
-
-8. Get device name:
-```c++
-const std::string& getName() const;
 ```
 
 ### Operators
