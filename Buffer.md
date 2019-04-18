@@ -19,24 +19,25 @@ ecl::ACCESS::READ_WRITE; // default
 ```
 
 ### Getters / setters:
+1. Get / set pointer to data:
 ```c++
-void* getDataPtr();
-std::size_t getDataSize() const;
-ACCESS getAccess() const;
-cl_mem getBuffer(cl_context context) const;
-
-void setDataPtr(void* data_ptr);
-void setDataSize(std::size_t data_size);
-void setAccess(ACCESS access);
+void* getPtr();
+void setPtr(void* data_ptr);
 ```
 
-Example:
+2. Get buffer size:
 ```c++
-int A[] = {1, 2, 3};
-int B[] = {4, 5, 6};
-auto buf = ecl::Buffer(A, 3 * sizeof(int), ecl::ACCESS::READ_WRITE);
+std::size_t getSize() const;
+```
 
-buf.setDataPtr(B);
+3. Get buffer access type:
+```c++
+ACCESS getAccess() const;
+```
+
+4. Get buffer by context:
+```c++
+cl_mem getBuffer(cl_context context) const;
 ```
 
 ### Copy / move
