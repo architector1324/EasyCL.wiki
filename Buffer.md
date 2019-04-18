@@ -71,13 +71,6 @@ auto buf = ecl::Buffer(A, 3 * sizeof(int), ecl::ACCESS::READ_WRITE);
 auto buf2 = std::move(buf); // just grabs buffer from `buf`
 ```
 
-3. View:
-```c++
-void view(Buffer&);
-```
-
-*Note*: Share buffer
-
 ### Context
 ```c++
 bool checkBuffer(cl_context context) const; // check if buffer created for current context
