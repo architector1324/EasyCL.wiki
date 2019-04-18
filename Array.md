@@ -49,7 +49,7 @@ ecl::array<int> c(C, 4, ecl::FREE::MANUALLY);
 ecl::array<T>(T* array, size_t array_size, ecl::ACCESS, ecl::FREE manage = MANUALLY);
 ```
 
-**Example*:
+**Example**:
 ```c++
 // read-only array, it will automatically free
 ecl::array<int> d(new int[6], 6, ecl::ACCESS::READ, ecl::FREE::AUTO);
