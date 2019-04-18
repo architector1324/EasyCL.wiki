@@ -26,6 +26,7 @@ void setSource(const std::string& src);
 
 ### Operators
 You can use overloaded operators:
+1. Equality:
 ```c++
 myProg = const char*;
 myProg = const std::string&;
@@ -33,7 +34,10 @@ myProg = const std::string&;
 myProg += const char*;
 myProg += const std::string&;
 myProg += const std::Program&;
+```
 
+2. Friend:
+```c++
 Program prog = myProg + const char*;
 Program prog = myProg + const std::string&;
 Program prog = myProg + const std::Program&;
