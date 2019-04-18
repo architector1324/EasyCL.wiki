@@ -38,7 +38,7 @@ a++; // 4
 a--; // 3
 ```
 
-2. Equal operators:
+2. Equality operators:
 ```c++
 var = const T&;
 var += const T&;
