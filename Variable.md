@@ -112,7 +112,7 @@ var = const var<T>&;
 ```c++
 ecl::var<int> a;
 ecl::var<int> b = 5;
-ecl::var<int> c = b; // copy
+ecl::var<int> c = b; // copy (create buffer and copy value on host)
 
 a = b; // copy
 ```
