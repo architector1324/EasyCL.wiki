@@ -74,18 +74,18 @@ struct ecl::Frame{
 };
 ```
 
-5. Execute program on Device (SIMD):
+1. Execute program on Device (SIMD):
 ```c++
 void grid(const ecl::Frame& frame, const std::vector<size_t>& global_work_size, ecl::EXEC sync = SYNC);
 void grid(const ecl::Frame& frame, const std::vector<size_t>& global_work_size, const std::vector<size_t>& local_work_size, ecl::EXEC sync = SYNC);
 ```
 
-6. Execute program on Device (Task):
+2. Execute program on Device (Task):
 ```c++
 void task(const ecl::Frame& frame, ecl::EXEC sync = SYNC);
 ```
 
-7. Wait on host:
+3. Wait on host:
 ```c++
 void await();
 ```
