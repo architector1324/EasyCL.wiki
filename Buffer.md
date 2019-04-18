@@ -1,4 +1,4 @@
-The buffer is an abstraction that allows you to manage data between the host and the device.
+The buffer is an abstraction that allows you to manage data between the host and the device. 
 
 ### Constructor
 ```c++
@@ -24,6 +24,8 @@ ecl::ACCESS::READ_WRITE; // default
 void* getPtr();
 void setPtr(void* data_ptr);
 ```
+
+*Note*: You can use any host ptr to store data!
 
 2. Get buffer size:
 ```c++
@@ -52,11 +54,10 @@ Example:
 ```c++
 int A[] = {1, 2, 3};
 auto buf = ecl::Buffer(A, 3 * sizeof(int), ecl::ACCESS::READ_WRITE);
-
-// will allocate new buffer on device when method `createBuffer` will be called
-// have same host pointer to A
-auto buf2 = buf;
+auto buf2 = buf; // same pointer, new buffer
 ```
+
+*Note*: It creates new buffer object, so the memory will allocate on device when method `createBuffer` will be called!
 
 2. Move:
 ```c++
