@@ -16,7 +16,7 @@ ecl::array<int> a; // not-initialized
 ecl::array<T>(size_t array_size, ecl::ACCESS access = READ_WRITE);
 ```
 
-**Example*:
+**Example**:
 ```c++
 // new int[5], it will automatically free
 ecl::array<int> b(5);
