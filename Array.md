@@ -1,4 +1,4 @@
-This buffer abstraction represents an array of variables or class objects.
+This container is a buffer abstraction represents an array of variables or class objects.
 
 ### Constructors
 1. Uninitialized array:
