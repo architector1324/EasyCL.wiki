@@ -5,6 +5,8 @@ The buffer is an abstraction that allows you to manage data between the host and
 ecl::Buffer(void* ptr, std::size_t size, ecl::ACCESS access); 
 ```
 
+*Note*: Creating new buffer means create some handler. Physical, memory will allocate on device when method `createBuffer` will be called!
+
 Example:
 ```c++
 int A[] = {1, 2, 3};
@@ -56,8 +58,6 @@ int A[] = {1, 2, 3};
 auto buf = ecl::Buffer(A, 3 * sizeof(int), ecl::ACCESS::READ_WRITE);
 auto buf2 = buf; // same pointer, new buffer
 ```
-
-*Note*: It creates new buffer object, so the memory will allocate on device when method `createBuffer` will be called!
 
 2. Move:
 ```c++
