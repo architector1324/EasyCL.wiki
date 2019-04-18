@@ -77,6 +77,7 @@ b = a * 3; // b = 9
 ```c++
 operator T&();
 ```
+*Note*: So, if any function takes a reference or const reference, or value of `T` you may pass `var<T>` instead!
 
 Example:
 ```c++
@@ -87,8 +88,6 @@ void foo(int a){
 ecl::var<int> a = 5;
 foo(a);
 ```
-
-*Note*: So, if any function takes a reference or const reference, or value of `T` you may pass `var<T>` instead!
 
 5. Out to stream:
 ```c++
