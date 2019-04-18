@@ -42,7 +42,7 @@ ecl::FREE::MANUALLY; // doesn't free array, you have to free it manually
 ### Getters / setters
 To get pointer to array:
 ```c++
-const T* getConstarray() const;
+const T* getConstArray() const;
 std::size_t getSize() const;
 T* getArray();
 ```
