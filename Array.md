@@ -1,29 +1,56 @@
 This buffer abstraction represents an array of variables or class objects.
 
 ### Constructors
+1. Uninitialized array:
 ```c++
 ecl::array<T>();
-ecl::array<T>(size_t array_size);
-ecl::array<T>(size_t array_size, ecl::ACCESS);
-ecl::array<T>(const T* array, size_t array_size, ecl::FREE);
-ecl::array<T>(T* array, size_t array_size, ecl::ACCESS, ecl::FREE);
 ```
 
 **Example**:
 ```c++
 ecl::array<int> a; // not-initialized
+```
 
+2. Array from size and access:
+```c++
+ecl::array<T>(size_t array_size, ecl::ACCESS access = READ_WRITE);
+```
+
+**Example*:
+```c++
 // new int[5], it will automatically free
 ecl::array<int> b(5);
+```
 
-int C[4] = {1, 2, 3, 4};
-ecl::array<int> c(C, 4, ecl::FREE::MANUALLY);
+3. Array from const pointer:
+```c++
+ecl::array<T>(const T* array, size_t array_size, ecl::FREE);
+```
+
+**Example**:
+```c++
 /*
 you have to clear 'C' manually
 in this case, it's on stack
 so, no problems
 */
+int C[4] = {1, 2, 3, 4};
+ecl::array<int> c(C, 4, ecl::FREE::MANUALLY);
+```
 
+*Note*:
+```c++
+ecl::FREE::AUTO; // after deleting an object, it frees memory from array pointer
+ecl::FREE::MANUALLY; // doesn't free array, you have to free it manually
+```
+
+4. Array from pointer:
+```c++
+ecl::array<T>(T* array, size_t array_size, ecl::ACCESS, ecl::FREE);
+```
+
+**Example*:
+```c++
 // read-only array, it will automatically free
 ecl::array<int> d(new int[6], 6, ecl::ACCESS::READ, ecl::FREE::AUTO);
 
@@ -34,17 +61,16 @@ ecl::array<int> e(E, 3, ecl::FREE::MANUALLY); // you have to clear 'E' manually
 delete[] E;
 ```
 
-```c++
-ecl::FREE::AUTO; // after deleting an object, it frees memory from array pointer
-ecl::FREE::MANUALLY; // doesn't free array, you have to free it manually
-```
-
-### Getters / setters
-To get pointer to array:
+### Getters
+1. Get pointer to array:
 ```c++
 const T* getConstArray() const;
-std::size_t getSize() const;
 T* getArray();
+```
+
+2. Get array size:
+```c++
+std::size_t getArraySize() const;
 ```
 
 ### Operators
