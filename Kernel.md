@@ -46,13 +46,20 @@ kern += temp + "kernel"; // name_of_my_kernel
 ```
 
 ### Copy / move
-Also you can use (copy / move) (constructors / operator=):
+Also you can use (copy / move) (constructors / operator=)!
+1. Copy:
 ```c++
-// copy
 Kernel(const Kernel&);
 kern = const Kernel&;
+```
+**Example**:
+```c++
+ecl::Kernel kern = "test";
+ecl::Kernel kern2 = kern; // copy Kernel from kern
+```
 
-// move
+2. Move:
+```c++
 Kernel(Kernel&&);
 kern = std::move(Kernel&&);
 ```
@@ -60,8 +67,6 @@ kern = std::move(Kernel&&);
 **Example**:
 ```c++
 ecl::Kernel kern = "test";
-ecl::Kernel kern2 = kern; // copy Kernel from kern
-ecl::Kernel temp = "";
-
-temp = std::move(kern); // now kern is clear, temp grab Kernel
+ecl::Kernel kern2 = std::move(kern); // now kern is clear, kern2 grab Kernel
 ```
+
