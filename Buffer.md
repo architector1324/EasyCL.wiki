@@ -42,21 +42,32 @@ cl_mem getBuffer(cl_context context) const;
 
 ### Copy / move
 Also you can use (copy / move) (constructors / operators=):
+1. Copy:
 ```c++
 Buffer(const Buffer&);
 buffer = const Buffer&;
-
-Buffer(Buffer&&);
-buffer = std::move(Buffer&&);
 ```
 
 Example:
 ```c++
 int A[] = {1, 2, 3};
 auto buf = ecl::Buffer(A, 3 * sizeof(int), ecl::ACCESS::READ_WRITE);
-auto buf2 = buf; // now 'buf2' has it's own array
 
-buf2 = std::move(buf); // now 'buf' is clear, 'buf2' owns 'A'
+// will allocate new buffer on device when method `createBuffer` will be called
+// have same host pointer to A
+auto buf2 = buf;
+```
+
+2. Move:
+```c++
+Buffer(Buffer&&);
+buffer = std::move(Buffer&&);
+```
+
+```c++
+int A[] = {1, 2, 3};
+auto buf = ecl::Buffer(A, 3 * sizeof(int), ecl::ACCESS::READ_WRITE);
+auto buf2 = std::move(buf); // just grabs buffer from `buf`
 ```
 
 ### Context
