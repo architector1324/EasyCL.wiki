@@ -7,7 +7,7 @@ ecl::Buffer(void* ptr, std::size_t size, ecl::ACCESS access);
 
 *Note*: Creating new buffer means create some abstract object. Physically, memory will allocate on device when method `createBuffer` will be called!
 
-Example:
+**Example**:
 ```c++
 int A[] = {1, 2, 3};
 auto buf = ecl::Buffer(A, 3 * sizeof(int), ecl::ACCESS::READ_WRITE);
@@ -52,7 +52,7 @@ Buffer(const Buffer&);
 buffer = const Buffer&;
 ```
 
-Example:
+**Example**:
 ```c++
 int A[] = {1, 2, 3};
 auto buf = ecl::Buffer(A, 3 * sizeof(int), ecl::ACCESS::READ_WRITE);
