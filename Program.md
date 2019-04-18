@@ -52,13 +52,21 @@ prog += temp + "program"; // my_best_program
 ```
 
 ### Copy / move
-Also you can use (copy / move) (constructors / operator=):
+Also you can use (copy / move) (constructors / operator=)!
+1. Copy:
 ```c++
-// copy
 Program(const Program&);
 prog = const Program&;
+```
 
-// move
+**Example**:
+```c++
+ecl::Program prog = "test";
+ecl::Program prog2 = prog; // copy Program from prog
+```
+
+2. Move:
+```c++
 Program(Program&&);
 prog = std::move(Program&&);
 ```
@@ -66,8 +74,5 @@ prog = std::move(Program&&);
 **Example**:
 ```c++
 ecl::Program prog = "test";
-ecl::Program prog2 = prog; // copy Program from prog
-ecl::Program temp = "";
-
-temp = std::move(prog); // now prog is clear, temp grab Program
+ecl::Program prog2 = std::move(prog); // move Program from prog
 ```
