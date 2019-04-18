@@ -153,16 +153,11 @@ arr = std::move(array<T>&&);
 int A[] = {1, 2, 3};
 ecl::array<int> a(A, 3);
 
-ecl::array<int> b = std::move(a);
 // now 'a' is empty, 'b' grabs a pointer to 'A'
+ecl::array<int> b = std::move(a);
 
 ecl::array<int> c(4);
-
-c = std::move(b);
-/*
-now 'b' is empty
-'c' erase itself data and grabs it from 'b'
-*/
+c = std::move(b); // now 'b' is empty, 'c' grabs a pointer to 'A'
 ```
 
 *Note*: All these operation done only on host. To know how to work with devices, look at `Computer` section.
