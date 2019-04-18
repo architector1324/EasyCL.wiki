@@ -1,4 +1,6 @@
 This is an abstraction of the execution device, which is a logical execution device. One physical execution device may have several computers.
+
+### Constructors
 ```c++
 ecl::Computer video(size_t device_index, const ecl::Platform& platform, ecl::DEVICE);
 ```
@@ -16,7 +18,7 @@ auto plat = ecl::System::getPlatform(0); // first platform
 ecl::Computer video(0, plat, ecl::DEVICE::GPU); // first GPU on this platform
 ```
 
-Methods:
+### Methods
 1. Sending data to Device:
 ```c++
 void send(Buffer& arg, ecl::EXEC sync = SYNC);
@@ -86,7 +88,7 @@ void await();
 const std::string& getName() const;
 ```
 
-
+### Operators
 Also you can get device name with ostreams:
 ```c++
 ecl::ostream& << const ecl::Computer&;
