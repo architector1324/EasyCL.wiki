@@ -74,7 +74,7 @@ std::size_t getArraySize() const;
 ```
 
 ### Operators
-Also you can use overloaded access operator:
+1. Access:
 ```c++
 T& array[size_t]
 ```
@@ -88,9 +88,10 @@ a[1] = 1.0f;
 a[2] = -3.4f;
 ```
 
-Also as in **Variables**, you can use overloaded casting:
+2. Casting:
 ```c++
 operator T*();
+operator const T*() const;
 ```
 
 **Example**:
@@ -107,7 +108,7 @@ ecl::array<int> a(A, 3);
 foo(a);
 ```
 
-You can use arrays with ostreams as a pointer:
+3. Out to stream:
 ```c++
 ecl::ostream& << const ecl::array<T>&;
 ```
@@ -123,14 +124,10 @@ std::cout << a; // same address as 'A'
 
 ### Copy / move
 You can use (copy / move) (constructors / operator=)!
+1. Copy:
 ```c++
-// copy
 array<T>(const array<T>&);
 arr = const array<T>&;
-
-// move
-array<T>(array<T>&&);
-arr = std::move(array<T>&&);
 ```
 
 **Example**:
@@ -145,6 +142,13 @@ ecl::array<int> c = b; // copy hole B array
 a = b; // copy hole B array
 ```
 
+2. Move:
+```c++
+array<T>(array<T>&&);
+arr = std::move(array<T>&&);
+```
+
+**Example**:
 ```c++
 int A[] = {1, 2, 3};
 ecl::array<int> a(A, 3);
