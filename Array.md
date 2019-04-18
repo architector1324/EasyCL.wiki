@@ -24,7 +24,7 @@ ecl::array<int> b(5);
 
 3. Array from const pointer:
 ```c++
-ecl::array<T>(const T* array, size_t array_size, ecl::FREE);
+ecl::array<T>(const T* array, size_t array_size, ecl::FREE manage = MANUALLY);
 ```
 
 *Note*:
@@ -46,7 +46,7 @@ ecl::array<int> c(C, 4, ecl::FREE::MANUALLY);
 
 4. Array from pointer:
 ```c++
-ecl::array<T>(T* array, size_t array_size, ecl::ACCESS, ecl::FREE);
+ecl::array<T>(T* array, size_t array_size, ecl::ACCESS, ecl::FREE manage = MANUALLY);
 ```
 
 **Example*:
