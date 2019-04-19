@@ -28,7 +28,7 @@ std::size_t getDevicesCount(ecl::DEVICE type) const;
 
 3. Get vector to devices:
 ```c++
-const std::vector<cl_device_id>& getDevicesVector(DEVICE type) const;
+const std::vector<cl_device_id>& getDevicesVector(ecl::DEVICE type) const;
 ```
 
 4.You can also get the name of the platform and put it on stream:
