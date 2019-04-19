@@ -26,7 +26,7 @@ ecl::DEVICE::ACCEL; // accelerator
 std::size_t getDevicesCount(ecl::DEVICE type) const;
 ```
 
-3. Get vector to device:
+3. Get vector to devices:
 ```c++
 const std::vector<cl_device_id>& getDevicesVector(DEVICE type) const;
 ```
