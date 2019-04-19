@@ -2,6 +2,7 @@
 - [Home](https://github.com/architector1324/EasyCL/wiki)
 
 **Getting started**
+- [How to install OpenCL?](https://github.com/architector1324/EasyCL/wiki/How-to-install-OpenCL%3F)
 - [Babie Steps](https://github.com/architector1324/EasyCL/wiki/Babie-Steps)
 
 **API**
