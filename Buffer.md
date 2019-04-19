@@ -1,4 +1,4 @@
-The buffer is an abstraction that allows you to manage data between the host and the device. 
+The buffer is an abstraction that allows you to manage data between host and the device. 
 
 ### Constructor
 ```c++
