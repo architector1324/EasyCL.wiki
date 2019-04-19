@@ -72,7 +72,7 @@ auto buf = ecl::Buffer(A, 3 * sizeof(int), ecl::ACCESS::READ_WRITE);
 auto buf2 = std::move(buf); // just grabs buffer from `buf`
 ```
 
-### Context
+### Device context
 ```c++
 bool checkBuffer(cl_context context) const; // check if buffer created for current context
 void createBuffer(cl_context context); // create buffer for current context (if not created yet)
