@@ -91,7 +91,7 @@ void await();
 ```
 
 ### Operators
-Also you can get device name with ostreams:
+1. Also you can get device name with ostreams:
 ```c++
 ecl::ostream& << const ecl::Computer&;
 ```
@@ -102,4 +102,15 @@ auto plat = ecl::System::getPlatform(0);
 ecl::Computer video(0, p, ecl::DEVICE::GPU);
 
 std::cout << video;
+```
+
+2. Casting:
+```c++
+operator cl_device_id();
+```
+
+### Move
+```c++
+Computer(ecl::Computer&&);
+video = std::move(ecl::Computer&&);
 ```
