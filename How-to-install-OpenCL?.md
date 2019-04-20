@@ -1,3 +1,5 @@
+**Thanks to [xorz57](https://github.com/xorz57) for writing this page!**
+
 # Windows
 
 ## Install OpenCL SDK
