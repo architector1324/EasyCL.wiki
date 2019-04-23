@@ -9,9 +9,7 @@ Why do we need it? In this case each copy of **A**  represents the same object j
 
 For example, we have one buffer on host memory and a lot of its buffers-copies on devices. All this buffers are representing the same buffer on host, but we have to manipulate them as independent objects. We want to have only one buffer on host that abstract all its copies on devices and we can manipulate them all through it.
 
-How to solve this problem? One way is to create some map of **A** state's depending on states of several **B** objects. Next we can encapsulate this map by object **aA**.
-
-Best solution is to use `std::map` container:
+How to solve this problem? One way is to create some map of **A** state's depending on states of several **B** objects. Best solution to implement this -  use `std::map` container. Next we can encapsulate this map by object **aA**:
 ```c++
 class aA{
 std::map<B, A> a;
