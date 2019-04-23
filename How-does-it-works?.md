@@ -1,4 +1,4 @@
-In `EasyCL` library all abstractions are made in such a way as to be as independent from each other. This is achieved by using the container `std::map`.
+In `EasyCL` library all abstractions are made maximum independent from each other. This achieved by using the container `std::map`.
 
 ### How does it works?
 Let's suppose we have some object **A** which state depends of some state of object **B** in moment. Wherein any copy of **A** just are mapping the states of this object depending on different **B** objects.
@@ -17,7 +17,7 @@ std::map<B, A> a;
 }
 ```
 
-According to this principle, the following library classes are built:
+These classes of `EasyCL` library are built according to this principle:
 - Program. Program independence from device context `std::map<cl_context, cl_program>`
 - Kernel. Kernel independence from the program `std::map<cl_program, cl_kernel>`
 - Buffer. Buffer independence of device context `std::map<cl_context, cl_mem>`
