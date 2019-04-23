@@ -1,8 +1,8 @@
-In the library `EasyCL` all abstractions are made in such a way as to be as independent from each other. This is achieved by using the container `std::map`.
+In `EasyCL` library all abstractions are made in such a way as to be as independent from each other. This is achieved by using the container `std::map`.
 
-How it works? Imagine that there is some resource **A**, which depends on resource **B**. Then, in order to make an independent abstraction, it is enough to make a map in which the state (or resources) of a given object will correspond to all the objects B:
+How does it works? Imagine that there are some resource **A**, which depends on resource **B**. To make **A** independent from **B** you can create some map of all states of **A** accoding to states of **B**:
 ```c++
-auto abstract_A_from_B = std::map<A, B>();
+auto abstract_A_from_B = std::map<B, A>();
 ``` 
 
 According to this principle, the following library classes are built:
