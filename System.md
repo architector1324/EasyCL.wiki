@@ -1,4 +1,4 @@
-The **EasyCL** library consists of the *ecl* namespace, which contains 9 classes. The most important class `System` contains information about all platforms and is singelton. It wraps the vector of pointers to the objects of the `Platform` class, which will be discussed later.
+The **EasyCL** library consists of the *ecl* namespace, which contains 8 classes. The most important class `System` contains information about all platforms and is singelton. It wraps the vector of pointers to the objects of the `Platform` class, which will be discussed later.
 
 ### Initialization
 First of all, this class must be initialized:
